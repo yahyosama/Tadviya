@@ -6,7 +6,7 @@ import HSec2 from '../Sections/HSec2';
 const Home = () => {
   return (
     <div>
-      <div className="w-[100%] lg:h-[110vh] sm:h-[170vh] h-[150vh] bg-[#F4D9C7] pt-36">
+      <div className="w-[100%] lg:h-[110vh] sm:h-[170vh] h-[155vh] bg-[#F4D9C7] pt-36">
         <h1 className="xs:text-7xl sx:text-6xl text-5xl font-bold text-center text-[#402E2D]">Protecting Beauty</h1>
         <div className="w-[100%] h-[60vh] mt-6 lg:flex block items-center justify-around xl:px-32 lg:px-4 md:px-52 sm:px-20 px-8">
           <div>
