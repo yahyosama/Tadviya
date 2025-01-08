@@ -11,7 +11,7 @@ const Home = () => {
         <h1 className="xs:text-7xl sx:text-6xl text-5xl font-bold text-center text-[#402E2D]">Protecting Beauty</h1>
         <div className="w-[100%] h-[60vh] mt-6 lg:flex block items-center justify-around xl:px-32 lg:px-4 md:px-52 sm:px-20 px-8">
           <div>
-            <h1 className='lg:mt-0 mt-20 text-3xl mb-3'>Our News</h1>
+            <h1 className='lg:mt-0 mt-20 text-3xl mb-3 font-bold'>Our News</h1>
             <p className="max-w-[480px] text-[15px]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi eius inventore odio, aliquam ullam nostrum. Illo fugit </p>
             <p className="max-w-[480px] text-[15px] mt-5 mb-12">Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi eius inventore odio, aliquam ullam nostrum. Illo fugit </p>
             <Link to="/" className="py-3 px-6 bg-[#453132] text-white hover:bg-black">MAXSULOTNI KO'RISH</Link>
@@ -25,7 +25,7 @@ const Home = () => {
           </div>
         </div>
       </div>
-      
+
       <HSec1 />
       <HSec2 />
       <HSec3 />
