@@ -20,7 +20,7 @@ const Navbar = () => {
         </ul>
 
         <div className={`${toggle ? 'block' : 'hidden'} sm:hidden block`}>
-            <div className='w-[100%] h-[280px] bg-[#000] fixed top-0 left-0'>
+            <div className='w-[100%] h-[280px] bg-[#402E2D] fixed top-0 left-0'>
                 <ul className='px-8 mt-24'>
                     <Link to="/" className="block mt-4 text-white">Bosh Sahifa</Link>
                     <Link to="/maxsulotlar" className="block mt-4 text-white">Maxsulotlar</Link>
