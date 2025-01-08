@@ -4,7 +4,7 @@ import img3 from '../Images/img-4.webp';
 
 const HSec2 = () => {
   return (
-    <div className="w-[100%] xl:h-[120vh] sm:h-[210vh] xs:h-[190vh] h-[170vh]">
+    <div className="w-[100%] xl:h-[120vh] sm:h-[210vh] xs:h-[190vh] h-[150vh]">
         <div className="w-[100%] h-[100%] xl:flex block items-center justify-between lg:px-32 px-4 pt-12">
             <div>
                 <h1 className="text-6xl text-[#402E2D] font-medium font-mono">About Us</h1>

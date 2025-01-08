@@ -2,7 +2,7 @@ import React from 'react'
 
 const HSec1 = () => {
   return (
-    <div className='w-[100%] sx:h-[30vh] h-[35vh] bg-[#FFF6F1] pt-8'>
+    <div className='w-[100%] sx:h-[30vh] h-[30vh] bg-[#FFF6F1] pt-8'>
         <h1 className='text-center text-[#402E2D] sx:text-3xl text-xl font-bold'>SOME OF OUR LENDERS</h1>
         <div className='w-[100%] h-[100px] sx:pt-14 pt-5 xl:px-40 px-0'>
             <ul className='sx:flex block items-center justify-around sx:text-start text-center'>
