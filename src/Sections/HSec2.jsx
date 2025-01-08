@@ -4,10 +4,10 @@ import img3 from '../Images/img-4.webp';
 
 const HSec2 = () => {
   return (
-    <div className="w-[100%] xl:h-[120vh] sm:h-[210vh] xs:h-[190vh] h-[150vh]">
+    <div className="w-[100%] xl:h-[120vh] sm:h-[210vh] xs:h-[190vh] h-[147vh]">
         <div className="w-[100%] h-[100%] xl:flex block items-center justify-between lg:px-32 px-4 pt-12">
             <div>
-                <h1 className="text-6xl text-[#402E2D] font-medium font-mono">About Us</h1>
+                <h1 className="xs:text-6xl text-4xl text-[#402E2D] font-medium font-mono">About Us</h1>
                 <p className="max-w-[400px] mt-5 mb-10">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Officia? Lorem, ipsum.</p>
                 <Link to="/maxsulotlar" className="py-3 px-16 bg-[#402E2D] text-white">Buy Now</Link>
                 <div className="xl:mt-20 mt-16">
