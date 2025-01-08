@@ -31,7 +31,7 @@ ul a.active {
 
 ul a.active::before {
   top: 8px;
-  left: -12px;
+  left: -15px;
   content: '';
   width: 7px;
   height: 7px;

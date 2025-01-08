@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import img1 from '../Images/img-1.png';
 import HSec1 from '../Sections/HSec1';
 import HSec2 from '../Sections/HSec2';
+import HSec3 from '../Sections/HSec3';
 
 const Home = () => {
   return (
@@ -24,8 +25,10 @@ const Home = () => {
           </div>
         </div>
       </div>
+      
       <HSec1 />
       <HSec2 />
+      <HSec3 />
     </div>
   )
 }

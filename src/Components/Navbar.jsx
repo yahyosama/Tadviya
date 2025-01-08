@@ -10,7 +10,7 @@ const Navbar = () => {
   }
 
   return (
-    <div className="w-[100%] h-[80px] bg-[#F4D9C7] font-mono flex items-center sm:justify-around justify-between sm:px-4 px-8 top-0 left fixed">
+    <div className="w-[100%] h-[80px] bg-[#F4D9C7] font-mono flex items-center sm:justify-around justify-between sm:px-4 px-8 top-0 left fixed shadow-sm shadow-[#0001]">
         <h1 className={`${toggle ? 'font-bold  text-white z-10' : 'font-bold text-3xl'} sx:text-3xl text-xl`}>SHIFO ZAMIN</h1>
 
         <ul className='hidden sm:block'>
