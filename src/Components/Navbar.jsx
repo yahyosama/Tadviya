@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { FaPlus } from "react-icons/fa6";
 
 const Navbar = () => {
@@ -22,8 +22,8 @@ const Navbar = () => {
         <div className={`${toggle ? 'block' : 'hidden'} sm:hidden block`}>
             <div className='w-[100%] h-[280px] bg-[#402E2D] fixed top-0 left-0'>
                 <ul className='px-8 mt-24'>
-                    <Link to="/" className="block mt-4 text-white">Bosh Sahifa</Link>
-                    <Link to="/maxsulotlar" className="block mt-4 text-white">Maxsulotlar</Link>
+                    <NavLink to="/" className="block mt-4 text-white" onClick={clickToggleState}>Bosh Sahifa</NavLink>
+                    <NavLink to="/maxsulotlar" className="block mt-4 text-white" onClick={clickToggleState}>Maxsulotlar</NavLink>
                     <hr className='text-gray-400 mt-6 mb-7' />
                     <Link to="/aloqa" className='px-[46.1%] py-3 bg-white rounded-md text-black'>Aloqa</Link>
                 </ul>

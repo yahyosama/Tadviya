@@ -24,3 +24,7 @@
 ::-webkit-scrollbar-thumb {
   background: #402E2D;
 }
+
+ul a.active {
+  color: #2970ff;
+}
