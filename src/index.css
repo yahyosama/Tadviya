@@ -66,4 +66,5 @@ ul a.active::before {
 
 #sliders::-webkit-scrollbar {
   height: 10px;
+  background: #fff;
 }

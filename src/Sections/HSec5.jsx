@@ -12,19 +12,46 @@ const HSec5 = () => {
 
   return (
     <div>
-      <div className="w-[100%] h-[60vh] xl:px-32 px-4 lg:mt-0 mt-72">
-        <h1 className="text-center text-5xl">
+      <div className="w-[100%] h-[60vh] xl:px-32 px-4 lg:mt-0 sm:mt-72 xs:mt-56 mt-24">
+        <h1 className="text-center xs:text-5xl text-3xl">
           Bizning mijozlar <br /> nima deydi
         </h1>
 
         <div id="sliders" className="w-[100%] h-[40vh] mt-8 flex py-2">
-            <div className="h-[100%] w-[300px] py-4 px-4 bg-[#F4D9C7]">
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
                 <h1 className="text-3xl text-[#402e2d]">Izoh Qoldiring</h1>
                 <h3 className="mt-4">Eslatma: <span className="text-gray-700 max-w-[200px]">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span></h3>
-                <button className="w-[120px] h-[35px] bg-[#402E2D] text-white mt-4 hover:bg-black">Izoh qoldirish</button>
+                <button className="w-[120px] h-[35px] bg-[#402E2D] text-white mt-4 hover:bg-black" onClick={clickModal}>Izoh qoldirish</button>
             </div>
-
-            <div className="h-[100%] w-[300px] py-4 px-4 bg-[#F4D9C7]">
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
+                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
+            </div>
+            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
                 <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
                 <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
             </div>
