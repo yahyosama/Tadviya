@@ -4,6 +4,7 @@ import HSec1 from '../Sections/HSec1';
 import HSec2 from '../Sections/HSec2';
 import HSec3 from '../Sections/HSec3';
 import HSec4 from '../Sections/HSec4';
+import HSec5 from '../Sections/HSec5';
 
 const Home = () => {
   return (
@@ -31,6 +32,7 @@ const Home = () => {
       <HSec2 />
       <HSec3 />
       <HSec4 />
+      <HSec5 />
     </div>
   )
 }

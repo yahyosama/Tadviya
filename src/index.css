@@ -7,11 +7,6 @@
   src: url(./Images/Bileha.otf);
 }
 
-@font-face {
-  font-family: Sanchez;
-  src: url(./Images/Sanchezregular.otf);
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -19,10 +14,6 @@
   transition: 0.3s;
   box-sizing: border-box;
   font-family: sans-serif;
-}
-
-p {
-  font-family: Sanchez;
 }
 
 #logo {
@@ -66,4 +57,13 @@ ul a.active::before {
   #img4 {
     box-shadow: none;
   }
+}
+
+#sliders {
+  overflow-x: scroll;
+  gap: 10px;
+}
+
+#sliders::-webkit-scrollbar {
+  height: 10px;
 }
