@@ -57,3 +57,13 @@ ul a.active::before {
   border-radius: 50%;
   position: absolute;
 }
+
+#img4 {
+  box-shadow: -25px 25px 1px #F4D9C7;
+}
+
+@media screen and (max-width: 475px) {
+  #img4 {
+    box-shadow: none;
+  }
+}

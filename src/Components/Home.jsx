@@ -3,6 +3,7 @@ import img1 from '../Images/img-1.png';
 import HSec1 from '../Sections/HSec1';
 import HSec2 from '../Sections/HSec2';
 import HSec3 from '../Sections/HSec3';
+import HSec4 from '../Sections/HSec4';
 
 const Home = () => {
   return (
@@ -29,6 +30,7 @@ const Home = () => {
       <HSec1 />
       <HSec2 />
       <HSec3 />
+      <HSec4 />
     </div>
   )
 }
