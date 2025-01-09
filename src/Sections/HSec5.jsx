@@ -59,7 +59,7 @@ const HSec5 = () => {
 
         <div className={`${modal ? "block" : "hidden"}`}>
           <div className="w-[100%] h-[100vh] fixed top-0 left-0 bg-[#0009] z-10 flex items-center justify-center">
-            <div className="w-[500px] h-[300px] bg-[#402E2D] px-6 py-2">
+            <div className="w-[500px] h-[360px] bg-[#402E2D] px-6 py-2">
               <div className="w-[100%] h-[50px] flex items-center justify-between">
                 <h1 id="logo" className="text-3xl text-white">
                   Izoh Qoldiring...
@@ -85,6 +85,7 @@ const HSec5 = () => {
                   className="w-[100%] h-[95px] px-2 py-2 mt-2 outline-none"
                 />
               </div>
+              <button type="submit" className="w-[100%] h-[35px] bg-white text-[#402e2d] mt-2 hover:opacity-75">Yuborish</button>
             </div>
           </div>
         </div>
