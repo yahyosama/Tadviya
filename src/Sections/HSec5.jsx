@@ -76,10 +76,10 @@ const HSec5 = () => {
           {comments.map((comment) => (
             <div
               key={comment.id}
-              className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100"
+              className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100 overflow-hidden"
             >
               <h1 className="text-3xl text-[#402e2d]">{comment.name}</h1>
-              <p className="mt-4 text-[#402e2d]">{comment.feedback}</p>
+              <p className="mt-4 text-[#402e2d]">{comment.feedback.slice(0, 200)}</p>
             </div>
           ))}
         </div>
