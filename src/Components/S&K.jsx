@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { toast, ToastContainer } from "react-toastify"; // ToastContainer import qilindi
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { db } from "../firebase";
 import { collection, getDocs, updateDoc, deleteDoc, doc } from "firebase/firestore";
@@ -52,9 +52,9 @@ const AdminPanel = () => {
     try {
       await deleteDoc(doc(db, "comments", id));
       fetchComments();
-      toast.success("Izoh muvaffaqiyatli o'chirildi"); // Toastify bilan xabar
+      toast.success("Izoh muvaffaqiyatli o'chirildi");
     } catch (error) {
-      toast.error("Izohni o'chirishda xatolik"); // Toastify bilan xatolik xabari
+      toast.error("Izohni o'chirishda xatolik");
     }
   };
 
@@ -63,9 +63,9 @@ const AdminPanel = () => {
       const commentRef = doc(db, "comments", id);
       await updateDoc(commentRef, { feedback: newFeedback });
       fetchComments();
-      toast.success("Izoh muvaffaqiyatli yangilandi"); // Toastify bilan xabar
+      toast.success("Izoh muvaffaqiyatli yangilandi")
     } catch (error) {
-      toast.error("Izohni yangilashda xatolik"); // Toastify bilan xatolik xabari
+      toast.error("Izohni yangilashda xatolik")
     }
   };
 
@@ -74,7 +74,6 @@ const AdminPanel = () => {
     setIsModalOpen(true);
   };
 
-  // Kun va soatni ko'rsatish
   const getCurrentTime = () => {
     const now = new Date();
     return now.toLocaleString();
