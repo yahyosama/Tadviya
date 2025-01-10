@@ -12,7 +12,7 @@ const HSec5 = () => {
 
   return (
     <div>
-      <div className="w-[100%] h-[60vh] xl:px-32 px-4 lg:mt-0 sm:mt-72 xs:mt-56 mt-14">
+      <div className="w-[100%] h-[70vh] xl:px-32 px-4 lg:mt-0 sm:mt-72 xs:mt-56 mt-14">
         <h1 className="text-center xs:text-5xl text-3xl">
           Bizning mijozlar <br /> nima deydi
         </h1>
