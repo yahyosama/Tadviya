@@ -1,14 +1,52 @@
-import { useState } from "react";
-import "swiper/css";
-import "swiper/css/pagination";
+import { db } from "../firebase"; // Firebase konfiguratsiyasini import qiling
+import { collection, addDoc, getDocs, query, orderBy } from "firebase/firestore";
+import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa6";
 
 const HSec5 = () => {
-  const [modal, setModal] = useState();
+  const [modal, setModal] = useState(false);
+  const [name, setName] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [comments, setComments] = useState([]);
+  const [loading, setLoading] = useState(false); // Loader uchun
 
   const clickModal = () => {
     setModal(!modal);
   };
+
+  // Fikrlarni Firebase'ga yuborish
+  const submitFeedback = async () => {
+    if (name && feedback) {
+      setLoading(true); // Loaderni ko'rsatish
+      try {
+        await addDoc(collection(db, "comments"), {
+          name,
+          feedback,
+          timestamp: new Date(),
+        });
+        setName("");
+        setFeedback("");
+        setModal(false);
+        fetchComments(); // Fikrlarni qaytadan yuklash
+      } catch (error) {
+        console.error("Fikrni yuborishda xatolik:", error);
+      } finally {
+        setLoading(false); // Loaderni yashirish
+      }
+    }
+  };
+
+  // Firebase'dan fikrlarni olish va saralash
+  const fetchComments = async () => {
+    const q = query(collection(db, "comments"), orderBy("timestamp", "desc")); // Saralash qo‘shildi
+    const querySnapshot = await getDocs(q);
+    const data = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    setComments(data);
+  };
+
+  useEffect(() => {
+    fetchComments();
+  }, []);
 
   return (
     <div>
@@ -18,43 +56,32 @@ const HSec5 = () => {
         </h1>
 
         <div id="sliders" className="w-[100%] h-[40vh] mt-8 flex py-2">
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">Izoh Qoldiring</h1>
-                <h3 className="mt-4">Eslatma: <span className="text-gray-700 max-w-[200px]">Lorem ipsum dolor sit amet consectetur adipisicing elit.</span></h3>
-                <button className="w-[120px] h-[35px] bg-[#402E2D] text-white mt-4 hover:bg-black" onClick={clickModal}>Izoh qoldirish</button>
+          <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
+            <h1 className="text-3xl text-[#402e2d]">Izoh Qoldiring</h1>
+            <h3 className="mt-4">
+              Eslatma:{" "}
+              <span className="text-gray-700 max-w-[200px]">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </span>
+            </h3>
+            <button
+              className="w-[120px] h-[35px] bg-[#402E2D] text-white mt-4 hover:bg-black"
+              onClick={clickModal}
+            >
+              Izoh qoldirish
+            </button>
+          </div>
+
+          {/* Fikrlar kartalari */}
+          {comments.map((comment) => (
+            <div
+              key={comment.id}
+              className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100"
+            >
+              <h1 className="text-3xl text-[#402e2d]">{comment.name}</h1>
+              <p className="mt-4 text-[#402e2d]">{comment.feedback}</p>
             </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
-            <div className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100">
-                <h1 className="text-3xl text-[#402e2d]">John Doe</h1>
-                <p className="mt-4 text-[#402e2d]">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt commodi nobis inventore deleniti nam. Fugiat id placeat quam sunt hic!</p>
-            </div>
+          ))}
         </div>
 
         <div className={`${modal ? "block" : "hidden"}`}>
@@ -74,6 +101,8 @@ const HSec5 = () => {
                 <input
                   type="text"
                   placeholder="Ismingizni kiriting..."
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   className="w-[100%] h-[35px] px-2 mt-2 outline-none"
                 />
               </div>
@@ -81,11 +110,20 @@ const HSec5 = () => {
                 <h3 className="text-white">Izoh yozing...</h3>
                 <textarea
                   type="text"
-                  placeholder="Ismingizni kiriting..."
+                  placeholder="Fikringizni kiriting..."
+                  value={feedback}
+                  onChange={(e) => setFeedback(e.target.value)}
                   className="w-[100%] h-[95px] px-2 py-2 mt-2 outline-none"
                 />
               </div>
-              <button type="submit" className="w-[100%] h-[35px] bg-white text-[#402e2d] mt-2 hover:opacity-75">Yuborish</button>
+              <button
+                type="submit"
+                onClick={submitFeedback}
+                className="w-[100%] h-[35px] bg-white text-[#402e2d] mt-2 hover:opacity-75"
+                disabled={loading} // Yuborish vaqtida tugmani o‘chirish
+              >
+                {loading ? "Yuborilmoqda..." : "Yuborish"}
+              </button>
             </div>
           </div>
         </div>

@@ -1,37 +1,76 @@
 import { Link } from 'react-router-dom';
-import product1 from '../Images/product-1.png'
+import product1 from '../Images/product-1.png';
+import product2 from '../Images/product-1.png';
+import product3 from '../Images/product-1.png';
 
 const Products = () => {
+  const products = [
+    {
+      id: 1,
+      name: "Tuyaning o'rkach yog'i",
+      category: "Tabobat",
+      price: "$11",
+      image: product1,
+    },
+    {
+      id: 2,
+      name: "Qora zira yog'i",
+      category: "Tabobat",
+      price: "$15",
+      image: product2,
+    },
+    {
+      id: 3,
+      name: "Asal va propolis",
+      category: "Tabobat",
+      price: "$20",
+      image: product3,
+    },
+  ];
+
   return (
-    <div className="w-[100%] h-[100vh] pt-20">
-      <div className="w-[100%] h-[20vh] bg-gray-100">
-        <div className="w-[100%] h-[100%] flex items-center justify-center">
-          <div>
-            <h1 className="text-5xl font-bold">Barcha Maxsulotlar</h1>
-          </div>
-        </div>
+    <div className="w-full h-full pt-20">
+      <div className="w-full bg-gray-100 py-10">
+        <h1 className="text-center text-5xl font-bold">Barcha Mahsulotlar</h1>
       </div>
-      <div className='w-[100%] h-[70vh] bg-red-500 py-4 px-32'>
-        <div className='w-[100%] h-[100%]'>
-          <div className='w-[300px] h-[380px] bg-[#f1f2f3]'>
-            <div className='w-[100%] h-[70%] bg-orange-500'>
-              <img src={product1} alt="product-1" className='w-[100%] h-[100%]' />
-            </div>
-            <div className='py-2 px-2'>
-              <div className='w-[100%] h-[20px] flex items-center justify-between pr-2'>
-                <h3 className='text-gray-700'>Tabobat</h3>
-                <h3>$11</h3>
+
+      <div className="w-full py-10 px-6 md:px-16 lg:px-24 bg-white">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 pb-12">
+          {products.map((product) => (
+            <div
+              key={product.id}
+              className="bg-gray-100 shadow-lg rounded-lg overflow-hidden transform transition"
+            >
+              <div className="h-56 bg-gray-200">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <h1 className='font-bold mt-2'>Tuyaning o'rkach yog'i</h1>
-              <div>
-                <Link to="/"></Link>
+              <div className="p-4">
+                <h3 className="text-gray-600 text-sm uppercase">{product.category}</h3>
+                <h2 className="text-gray-800 text-xl font-semibold mt-2">
+                  {product.name}
+                </h2>
+                <div className="flex items-center justify-between mt-4">
+                  <span className="text-gray-700 font-bold text-lg">
+                    {product.price}
+                  </span>
+                  <Link
+                    to="/"
+                    className="px-4 py-2 bg-[#453132] text-white text-sm font-medium rounded-lg hover:opacity-75"
+                  >
+                    Xarid qilish
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Products
+export default Products;
