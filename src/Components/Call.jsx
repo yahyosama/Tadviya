@@ -40,51 +40,39 @@ const Call = () => {
     }
   };
 
-  console.log(name);
-  console.log(phone);
-  
-
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 to-purple-600">
+    <div className="w-full bg-gray-100 flex flex-col items-center justify-center px-4 py-8 sm:px-8 gap-8 mb-8">
+      <h1 className="text-2xl font-bold text-gray-800 text-center">
+        Ro'yxatdan o'tish
+      </h1>
       <form
-        className="bg-white shadow-md rounded-lg p-8 w-full max-w-md"
+        className="flex flex-wrap items-center gap-4 w-full max-w-4xl"
         onSubmit={handleSubmit}
       >
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
-          Contact Us
-        </h2>
-        <div className="mb-4">
-          <label className="block text-gray-700 font-semibold mb-2">Name:</label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your name"
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-        </div>
-        <div className="mb-4">
-          <label className="block text-gray-700 font-semibold mb-2">Phone:</label>
-          <input
-            type="text"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Enter your phone number"
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
-        </div>
+        <input
+          type="text"
+          placeholder="Ismingizni kiriting"
+          className="flex-1 min-w-[250px] h-[40px] px-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
+        <input
+          type="text"
+          placeholder="Telefon raqamingizni kiriting"
+          className="flex-1 min-w-[250px] h-[40px] px-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          required
+        />
         <button
           type="submit"
-          className={`w-full text-white py-2 px-4 rounded-md transition duration-300 ${
-            loading
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-blue-500 hover:bg-blue-600"
+          className={`w-full sm:w-auto h-[40px] px-6 bg-[#402E2D] text-white rounded ${
+            loading ? "opacity-50 cursor-not-allowed" : "hover:bg-[#5a4645]"
           }`}
           disabled={loading}
         >
-          {loading ? "Yuborilmoqda..." : "Submit"}
+          {loading ? "Yuborilmoqda..." : "Yuborish"}
         </button>
       </form>
       <ToastContainer position="top-right" autoClose={3000} />
