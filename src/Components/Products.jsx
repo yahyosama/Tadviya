@@ -9,21 +9,23 @@ const Products = () => {
       id: 1,
       name: "Tuyaning o'rkach yog'i",
       category: "Tabobat",
-      price: "$11",
+      gr: '70 g',
+      price: "100 000 sum",
       image: product1,
     },
     {
       id: 2,
-      name: "Qora zira yog'i",
+      name: "Tuyaning o'rkach yog'i",
       category: "Tabobat",
-      price: "$15",
+      price: "60 000 sum",
+      gr: '40 g',
       image: product2,
     },
     {
       id: 3,
-      name: "Asal va propolis",
+      name: "Xurmo changi",
       category: "Tabobat",
-      price: "$20",
+      price: "Yangilik...",
       image: product3,
     },
   ];
@@ -58,7 +60,7 @@ const Products = () => {
                     {product.price}
                   </span>
                   <Link
-                    to="/"
+                    to="https://t.me/mr_akee" target='_blank'
                     className="px-4 py-2 bg-[#453132] text-white text-sm font-medium rounded-lg hover:opacity-75"
                   >
                     Xarid qilish

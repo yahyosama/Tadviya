@@ -16,7 +16,7 @@ const Navbar = () => {
         <ul className='hidden sm:block'>
             <Link to="/" className="text-gray-700 hover:text-black py-2 px-4">Bosh Sahifa</Link>
             <Link to="/products" className="text-gray-700 hover:text-black py-2 px-4">Maxsulotlar</Link>
-            <Link to="/call" className="text-gray-700 hover:text-black py-2 px-4">Aloqa</Link>
+            <Link to="/about" className="text-gray-700 hover:text-black py-2 px-4">Aloqa</Link>
         </ul>
 
         <div className={`${toggle ? 'block' : 'hidden'} sm:hidden block`}>
@@ -25,7 +25,7 @@ const Navbar = () => {
                     <NavLink to="/" className="block mt-4 text-white" onClick={clickToggleState}>Bosh Sahifa</NavLink>
                     <NavLink to="/products" className="block mt-4 text-white" onClick={clickToggleState}>Maxsulotlar</NavLink>
                     <hr className='text-gray-400 mt-6 mb-7' />
-                    <Link to="/call" className='px-[46.1%] py-3 bg-white rounded-md text-black' onClick={clickToggleState}>Aloqa</Link>
+                    <Link to="/about" className='px-[46.1%] py-3 bg-white rounded-md text-black' onClick={clickToggleState}>Aloqa</Link>
                 </ul>
             </div>
         </div>

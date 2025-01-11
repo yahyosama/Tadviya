@@ -3,8 +3,8 @@ import Home from './Components/Home';
 import Navbar from './Components/Navbar';
 import Products from './Components/Products';
 import Footer from './Components/Footer';
-import Call from './Components/Call';
 import SK from './Components/S&K';
+import About from './Components/About';
 
 const App = () => {
   return (
@@ -13,7 +13,7 @@ const App = () => {
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/products' element={<Products />} />
-        <Route path='/call' element={<Call />} />
+        <Route path='/about' element={<About />} />
         <Route path='/s&k' element={<SK />} />
       </Routes>
       <Footer />

@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "chart.js": "^4.4.7",
+    "clipboard-copy": "^4.0.1",
     "cra-template": "1.2.0",
     "firebase": "^11.1.0",
     "react": "^19.0.0",
