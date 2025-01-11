@@ -146,28 +146,28 @@ const SK = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-gray-100 p-6 pt-12">
       <h1 className="text-3xl font-semibold text-center mb-8">Admin Panel</h1>
 
       <div className="flex justify-center space-x-6 mb-8">
         <button
           onClick={() => setIsUserView(true)}
-          className={`text-lg font-medium ${isUserView ? "text-blue-500" : "text-gray-500"}`}
+          className={`text-lg font-medium ${isUserView ? "text-blue-500" : "text-gray-500"} py-2 px-8 bg-gray-300 rounded-md`}
         >
-          Ro'yxatdan o'tgan foydalanuvchilar
+          Foydalanuvchilar
         </button>
         <button
           onClick={() => setIsUserView(false)}
-          className={`text-lg font-medium ${!isUserView ? "text-blue-500" : "text-gray-500"}`}
+          className={`text-lg font-medium ${!isUserView ? "text-blue-500" : "text-gray-500"} py-2 px-8 bg-gray-300 rounded-md`}
         >
           Fikrlar
         </button>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-8 mb-14">
         {isUserView ? (
           <div>
-            <h2 className="text-2xl font-semibold">Ro'yxatdan o'tgan foydalanuvchilar</h2>
+            <h2 className="text-2xl font-semibold">Bog'langanlar {registeredUsers.length}</h2>
             {loading ? (
               <p className="text-center">Yuklanmoqda...</p>
             ) : (
@@ -199,7 +199,7 @@ const SK = () => {
           </div>
         ) : (
           <div>
-            <h2 className="text-2xl font-semibold">Fikrlar</h2>
+            <h2 className="text-2xl font-semibold">Fikrlar {comments.length}</h2>
             {loading ? (
               <p className="text-center">Yuklanmoqda...</p>
             ) : (
@@ -209,7 +209,7 @@ const SK = () => {
                     <h3 className="text-xl font-semibold">{comment.name}</h3>
                     <p className="text-gray-700">{comment.feedback}</p>
                     <div className="flex space-x-4 mt-2">
-                      <button
+                      {/* <button
                         onClick={() => {
                           setCurrentComment(comment.feedback);
                           setIsEditModalOpen(true);
@@ -217,7 +217,7 @@ const SK = () => {
                         className="text-blue-500 hover:text-blue-700"
                       >
                         Tahrirlash
-                      </button>
+                      </button> */}
                       <button
                         onClick={() => handleDeleteClick(comment.id, "comment")}
                         className="text-red-500 hover:text-red-700"
