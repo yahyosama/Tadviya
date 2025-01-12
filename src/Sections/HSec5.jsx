@@ -1,4 +1,4 @@
-import { db } from "../firebase"; // Firebase konfiguratsiyasini import qiling
+import { db } from "../firebase"; 
 import { collection, addDoc, getDocs, query, orderBy } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa6";
@@ -8,16 +8,16 @@ const HSec5 = () => {
   const [name, setName] = useState("");
   const [feedback, setFeedback] = useState("");
   const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(false); // Loader uchun
+  const [loading, setLoading] = useState(false); 
 
   const clickModal = () => {
     setModal(!modal);
   };
 
-  // Fikrlarni Firebase'ga yuborish
+
   const submitFeedback = async () => {
     if (name && feedback) {
-      setLoading(true); // Loaderni ko'rsatish
+      setLoading(true); 
       try {
         await addDoc(collection(db, "comments"), {
           name,
@@ -27,11 +27,11 @@ const HSec5 = () => {
         setName("");
         setFeedback("");
         setModal(false);
-        fetchComments(); // Fikrlarni qaytadan yuklash
+        fetchComments(); 
       } catch (error) {
         console.error("Fikrni yuborishda xatolik:", error);
       } finally {
-        setLoading(false); // Loaderni yashirish
+        setLoading(false); 
       }
     }
   };
