@@ -1,20 +1,40 @@
-import { Link } from 'react-router-dom'
-import img4 from '../Images/img-4.webp'
+import { Link } from 'react-router-dom';
+import img4 from '../Images/img-4.webp';
 
 const HSec4 = () => {
   return (
-    <div className="w-[100%] h-[100vh]">
-        <div className="w-[100%] h-[100%] lg:flex block items-center justify-evenly lg:px-0 sm:px-24 xs:px-12 px-5 lg:pt-0 pt-12 sm:mt-0 xs:mt-36 mt-14">
-            <img src={img4} alt="img-4" className='lg:w-[550px] w-[100%] sm:h-[500px] xs:h-[400px] h-[300px]' id='img4' />
-            <div className='lg:mt-0 mt-20'>
-                <h1 className='xs:text-6xl text-4xl text-[#402E2D]'>Xurmo changi</h1>
-                <p className='lg:max-w-[500px] max-w-[900px] lg:mt-8 mt-6 mb-12'>Xurmo changi – farzandsizlikka qarshi samarali va tabiiy vosita. U homiladorlik imkoniyatini oshirib, erkak va ayollarning reproduktiv salomatligini yaxshilashga yordam beradi. 100% tabiiy, xavfsiz va ekologik toza mahsulot.</p>
-                <Link to="/products" className="py-3 px-12 bg-[#402E2D] text-white hover:bg-black">Hariq qilish</Link>
-                <div className='mb-12 w-[100px] h-[100px] lg:hidden block'></div>
-            </div>
-        </div>
-    </div>
-  )
-}
+    <div className="w-full h-screen flex flex-col lg:flex-row items-center justify-center px-5 lg:px-0 xs:mt-0 mt-[-3rem]">
+      {/* Image Section */}
+      <div className="w-full lg:w-1/2 flex justify-center lg:justify-end">
+        <img
+          src={img4}
+          alt="Xurmo changi"
+          className="w-full max-w-[550px] sm:h-[500px] xs:h-[400px] h-[300px] object-cover"
+          id="img4"
+        />
+      </div>
 
-export default HSec4
+      {/* Content Section */}
+      <div className="w-full lg:w-1/2 mt-10 lg:mt-0 text-center lg:text-left lg:pl-10">
+        <h1 className="text-4xl xs:text-5xl md:text-6xl font-bold text-[#402E2D]">
+          Xurmo changi
+        </h1>
+        <p className="mt-6 lg:mt-8 text-base md:text-lg lg:max-w-[500px] mx-auto lg:mx-0 text-gray-700">
+          Xurmo changi – farzandsizlikka qarshi samarali va tabiiy vosita. U homiladorlik
+          imkoniyatini oshirib, erkak va ayollarning reproduktiv salomatligini yaxshilashga yordam
+          beradi. 100% tabiiy, xavfsiz va ekologik toza mahsulot.
+        </p>
+        <div className="mt-8">
+          <Link
+            to="/products"
+            className="py-3 px-10 bg-[#402E2D] text-white text-sm md:text-base rounded-lg shadow-lg hover:bg-black transition duration-300"
+          >
+            Xarid qilish
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HSec4;

@@ -10,25 +10,56 @@ import Call from './Call';
 const Home = () => {
   return (
     <div>
-      <div className="w-[100%] lg:h-[110vh] sm:h-[170vh] h-[155vh] bg-[#F4D9C7] pt-36">
-        <h1 className="xs:text-7xl sx:text-6xl text-5xl font-bold text-center text-[#402E2D]">Tabiyat mo'jizasi</h1>
-        <div className="w-[100%] h-[60vh] mt-6 lg:flex block items-center justify-around xl:px-32 lg:px-4 md:px-52 sm:px-20 px-8">
-          <div>
-            <h1 className='lg:mt-0 mt-20 text-3xl mb-3 font-bold'>Tabiiy sifat va sifobaxsh ta'sir</h1>
-            <p className="max-w-[480px] text-[15px]">Tuyaning o'rkachi yog'i nafas yo'llari, bo'g'im og'rig'i va immunitetni mustahkamlashda samarali yordam beradi.</p>
-            <p className="max-w-[480px] text-[15px] mt-5 mb-12">Yuqori sifatli, ekologik toza yog' bizning do'konda maxsus narxlarda mavjud. Qulay yetkazib beramiz!</p>
-            <Link to="/products" className="py-3 px-6 bg-[#453132] text-white hover:bg-black">MAXSULOTNI KO'RISH</Link>
-          </div>
-          <div className='h-[500px] sm:mt-0 mt-[-3rem]'>
-            <img src={img1} alt="" className='sm:w-[350px] w-[300px]' />
-          </div>
-          <div className='lg:w-[25%] w-[100%] h-[90px] items-center justify-center sx:mt-0 mt-[-2rem]'>
-            <h1 className='mb-2 text-2xl text-[#402E2D] font-bold'>Oilangiz sog'ligi uchun mukammal tanlov</h1>
-            <p className='text-[15px]'>100% tabiiy mahsulot. Salomatlikni tiklash va asrab qolish uchun ishonchli va xavfsiz yechim.</p>
+      {/* Hero Section */}
+      <div className="w-full bg-[#F4D9C7] pt-36 pb-10">
+        <div className="container mx-auto px-4 lg:px-16">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-center text-[#402E2D]">
+            Tabiyat mo'jizasi
+          </h1>
+          <div className="flex flex-wrap items-center justify-between mt-10 gap-8">
+            {/* Text Section */}
+            <div className="lg:w-1/2 w-full">
+              <h2 className="text-2xl lg:text-3xl font-bold mb-4">
+                Tabiiy sifat va sifobaxsh ta'sir
+              </h2>
+              <p className="text-base lg:text-lg text-gray-700 mb-4">
+                Tuyaning o'rkachi yog'i nafas yo'llari, bo'g'im og'rig'i va immunitetni mustahkamlashda samarali yordam beradi.
+              </p>
+              <p className="text-base lg:text-lg text-gray-700 mb-6">
+                Yuqori sifatli, ekologik toza yog' bizning do'konda maxsus narxlarda mavjud. Qulay yetkazib beramiz!
+              </p>
+              <Link
+                to="/products"
+                className="inline-block py-3 px-6 bg-[#453132] text-white font-semibold rounded-lg hover:bg-black transition-all"
+              >
+                MAXSULOTNI KO'RISH
+              </Link>
+            </div>
+
+            {/* Image Section */}
+            <div className="lg:w-1/3 w-full flex justify-center">
+              <img
+                src={img1}
+                alt="Product"
+                className="w-[280px] sm:w-[350px] object-contain"
+              />
+            </div>
+
+            {/* Extra Information */}
+            <div className="lg:w-1/4 w-full text-center lg:text-left">
+              <h2 className="text-xl lg:text-2xl font-bold text-[#402E2D] mb-2">
+                Oilangiz sog'ligi uchun mukammal tanlov
+              </h2>
+              <p className="text-base text-gray-700">
+                100% tabiiy mahsulot. Salomatlikni tiklash va asrab qolish uchun
+                ishonchli va xavfsiz yechim.
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Other Sections */}
       <HSec1 />
       <HSec2 />
       <HSec3 />
@@ -36,7 +67,7 @@ const Home = () => {
       <HSec5 />
       <Call />
     </div>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
