@@ -23,12 +23,13 @@ const Docs = () => {
                 <li className='mt-2 ml-4 list-decimal'>Teri kasalliklariga qarshi yordam beradi</li>
                 <li className='mt-2 ml-4 list-decimal'>Qon aylanishini yaxshilaydi</li>
                 <li className='mt-2 ml-4 list-decimal'>Sochni mustahkamlaydi va parvarishlaydi</li>
+                <li className='mt-2 ml-4 list-decimal'>Yosh bolalar va kattalarda siydik ushlay olmaslikni davolaydi</li>
+                <li className='mt-2 ml-4 list-decimal'>Gemaroyni samarali va tezkor davolaydi</li>
               </ul>
             </div>
             <div className="mt-6">
-              <h1 className='xs:text-3xl text-xl font-bold'>Yuyaning o'rkach yog'idan qanday foydalanish kerak?</h1>
+              <h1 className='xs:text-3xl text-xl font-bold'>Tuyaning o'rkach yog'idan qanday foydalanish kerak?</h1>
               <ul>
-                <li className='mt-2 ml-4 list-decimal'>Ichki iste'mol: kuniga 1-2 choy qoshiq bo'sh qoringa yoki ovqatdan keyin ichish.</li>
                 <li className='mt-2 ml-4 list-decimal'>Tashqi qo'llash: massaj uchun yoki teriga yupqa qatlam sifatida surish.</li>
                 <li className='mt-2 ml-4 list-decimal'>Soch uchun: iliq holatda ildizlarga surtib, 30 daqiqa ushlab yuvish.</li>
               </ul>
@@ -37,14 +38,13 @@ const Docs = () => {
               <h1 className='xs:text-3xl text-xl font-bold'>Tuyaning Orkach Yog'ini Qanday Saqlash Kerak?</h1>
               <p className='mt-2'>Tuyaning orkach yog'ini salqin, quyosh nuridan himoyalangan joyda saqlash tavsiya etiladi.</p>
               <ul>
-                <li className='mt-2 ml-4 list-decimal'>Shisha idishda saqlang.</li>
                 <li className='mt-2 ml-4 list-decimal'>Qopqog'ini doim yopiq holda tuting.</li>
                 <li className='mt-2 ml-4 list-decimal'>Muzlatgichda yoki xona haroratida, ammo issiqlikdan uzoqda joylashtiring.</li>
               </ul>
             </div>
             <div className='mt-6'>
               <h1 className="xs:text-3xl text-xl font-bold">Tuyaning Orkach Yogi: Qachon va Necha Marta Foydalanish Kerak?</h1>
-              <p className='mt-2'>Kuniga 1-2 marta ichki iste'mol uchun foydalanish tavsiya etiladi. Tashqi qo'llash esa ehtiyojga qarab amalga oshiriladi. Sovuq mavsumda har kuni foydalanish foydali.</p>
+              <p className='mt-2'>Kuniga 2 martta tananing og'riq bor yoki shamollash mavjud qismiga suriladi.</p>
             </div>
           </div></SwiperSlide>
       </Swiper>

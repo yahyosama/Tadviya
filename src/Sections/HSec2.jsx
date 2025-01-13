@@ -9,7 +9,7 @@ const HSec2 = () => {
             <div>
                 <h1 className="xs:text-6xl text-4xl text-[#402E2D] font-medium font-mono">Maxsulot haqida</h1>
                 <p className="max-w-[400px] mt-5 mb-10">Tuyaning o‘rkachi yog‘i – salomatlik uchun tabiatning bebaho sovg‘asi! </p>
-                <Link to="/maxsulotlar" className="py-3 px-16 bg-[#402E2D] text-white hover:bg-black">Hariq qilish</Link>
+                <Link to="/products" className="py-3 px-16 bg-[#402E2D] text-white hover:bg-black">Hariq qilish</Link>
                 <div className="xl:mt-20 mt-16">
                     <img src={img2} alt="img-3" className="xl:w-[580px] w-[100%] sm:h-[450px] xs:h-[350px] h-[210px] xl:mt-0 mt-8" />
                 </div>

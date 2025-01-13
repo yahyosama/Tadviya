@@ -3,7 +3,7 @@ const HSec3 = () => {
     <div className="w-[100%] h-[30vh]">
         <div className="w-[100%] h-[100%] sm:flex block items-center justify-evenly sm:text-start text-center">
 
-            <div className="text-center xs:mt-6 mt-[-2rem]">
+            <div className="text-center xs:mt-6 mt-[-5rem]">
                 <h1 className="md:text-7xl sm:text-3xl xs:text-5xl sx:text-4xl text-xl font-bold text-[#402E2D] text-center">2+</h1>
                 <p className="sx:text-2xl text-[15px] text-[#402E2D]">Mahsulotlar</p>
             </div>
