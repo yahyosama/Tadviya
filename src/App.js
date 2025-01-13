@@ -1,10 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import Home from './Components/Home';
-import Navbar from './Components/Navbar';
-import Products from './Components/Products';
-import Footer from './Components/Footer';
-import SK from './Components/S&K';
-import About from './Components/About';
+import { Home, Navbar, About, Docs, Products, SK, Footer } from './constants'
 
 const App = () => {
   return (
@@ -14,6 +9,7 @@ const App = () => {
         <Route path='/' element={<Home />} />
         <Route path='/products' element={<Products />} />
         <Route path='/about' element={<About />} />
+        <Route path='/docs' element={<Docs />} />
         <Route path='/s&k' element={<SK />} />
       </Routes>
       <Footer />

@@ -20,7 +20,7 @@ const HSec2 = () => {
                     <img src={img3} alt="img-4" className="xl:w-[580px] w-[100%] sm:h-[470px] xs:h-[350px] h-[220px] xl:mt-0 mt-8" />
                 </div>
                 <p className="xl:max-w-[590px] max-w-[1100px] mt-10 mb-10">Bu shifobaxsh yog‘ nafas yo‘llarini tozalashda, bo‘g‘im og‘riqlarini yengillatishda va immunitetni mustahkamlashda ajoyib yordam beradi. 100% tabiiy va ekologik toza bo‘lgan mahsulotimiz sog‘liqni tiklash va saqlashda ishonchli tanlovdir. Bugun buyurtma bering va sog‘lom hayot sari qadam tashlang!</p>
-                <Link to="/batafsil" className="py-3 px-8 border-2 border-[#402E2D] hover:bg-[#402E2D] hover:text-white">Read More</Link>
+                <Link to="/docs" className="py-3 px-8 border-2 border-[#402E2D] hover:bg-[#402E2D] hover:text-white">Ba'tafsil</Link>
             </div>
         </div>
     </div>
