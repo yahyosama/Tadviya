@@ -91,7 +91,7 @@ const SK = () => {
         </button>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-8 pb-12">
         {isUserView ? (
           <div>
             <h2 className="text-2xl font-semibold">Bog'langalar ({registeredUsers.length})</h2>
