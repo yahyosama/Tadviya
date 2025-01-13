@@ -106,7 +106,7 @@ const SK = () => {
       <div className="space-y-8">
         {isUserView ? (
           <div>
-            <h2 className="text-2xl font-semibold">Ro'yxatdan o'tgan foydalanuvchilar</h2>
+            <h2 className="text-2xl font-semibold">Bog'langalar</h2>
             {loading ? (
               <p className="text-center">Yuklanmoqda...</p>
             ) : (
