@@ -1,5 +1,11 @@
-import { db } from "../firebase"; 
-import { collection, addDoc, getDocs, query, orderBy } from "firebase/firestore";
+import { db } from "../firebase";
+import {
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+} from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { FaPlus } from "react-icons/fa6";
 
@@ -8,16 +14,15 @@ const HSec5 = () => {
   const [name, setName] = useState("");
   const [feedback, setFeedback] = useState("");
   const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
 
   const clickModal = () => {
-    setModal(!modal);
-  };
-
+    setModal(!modal)
+  }
 
   const submitFeedback = async () => {
     if (name && feedback) {
-      setLoading(true); 
+      setLoading(true);
       try {
         await addDoc(collection(db, "comments"), {
           name,
@@ -27,20 +32,22 @@ const HSec5 = () => {
         setName("");
         setFeedback("");
         setModal(false);
-        fetchComments(); 
+        fetchComments();
       } catch (error) {
         console.error("Fikrni yuborishda xatolik:", error);
       } finally {
-        setLoading(false); 
+        setLoading(false);
       }
     }
   };
 
-  // Firebase'dan fikrlarni olish va saralash
   const fetchComments = async () => {
-    const q = query(collection(db, "comments"), orderBy("timestamp", "desc")); // Saralash qo‘shildi
+    const q = query(collection(db, "comments"), orderBy("timestamp", "desc"));
     const querySnapshot = await getDocs(q);
-    const data = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    const data = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
     setComments(data);
   };
 
@@ -61,7 +68,7 @@ const HSec5 = () => {
             <h3 className="mt-4">
               Eslatma:{" "}
               <span className="text-gray-700 max-w-[200px]">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                maydonlarni to'ldirishdan oldin tugmani bosmang
               </span>
             </h3>
             <button
@@ -79,7 +86,9 @@ const HSec5 = () => {
               className="h-[100%] min-w-[300px] py-4 px-4 bg-gray-100 overflow-hidden"
             >
               <h1 className="text-3xl text-[#402e2d]">{comment.name}</h1>
-              <p className="mt-4 text-[#402e2d]">{comment.feedback.slice(0, 200)}</p>
+              <p className="mt-4 text-[#402e2d]">
+                {comment.feedback.slice(0, 200)}
+              </p>
             </div>
           ))}
         </div>
@@ -103,6 +112,7 @@ const HSec5 = () => {
                   placeholder="Ismingizni kiriting..."
                   value={name}
                   onChange={(e) => setName(e.target.value)}
+                  required
                   className="w-[100%] h-[35px] px-2 mt-2 outline-none"
                 />
               </div>
@@ -113,6 +123,7 @@ const HSec5 = () => {
                   placeholder="Fikringizni kiriting..."
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
+                  required
                   className="w-[100%] h-[95px] px-2 py-2 mt-2 outline-none"
                 />
               </div>

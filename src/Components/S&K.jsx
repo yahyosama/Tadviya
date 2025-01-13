@@ -5,10 +5,10 @@ import { db } from "../firebase";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import copy from "clipboard-copy";
 
-// Vaqtni formatlash funksiyasi
+
 const formatDate = (timestamp) => {
   if (!timestamp) return "Noma'lum vaqt";
-  const date = timestamp.toDate(); // Firestore Timestamp obyektini JavaScript Date obyektiga aylantirish
+  const date = timestamp.toDate(); 
   return date.toLocaleDateString() + " " + date.toLocaleTimeString();
 };
 
@@ -16,11 +16,8 @@ const SK = () => {
   const [registeredUsers, setRegisteredUsers] = useState([]);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [deleteTargetId, setDeleteTargetId] = useState(null);
   const [isUserView, setIsUserView] = useState(true);
 
-  // Foydalanuvchilar va izohlarni olish
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -28,7 +25,7 @@ const SK = () => {
       const users = usersSnapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
-        registeredAt: doc.data().registeredAt, // Vaqtni olish
+        registeredAt: doc.data().registeredAt,
       }));
       setRegisteredUsers(users);
 
@@ -36,7 +33,7 @@ const SK = () => {
       const feedbacks = commentsSnapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data(),
-        createdAt: doc.data().createdAt, // Vaqtni olish
+        createdAt: doc.data().createdAt,
       }));
       setComments(feedbacks);
     } catch (error) {
@@ -46,7 +43,6 @@ const SK = () => {
     }
   };
 
-  // Foydalanuvchini o'chirish
   const deleteUser = async (id) => {
     try {
       await deleteDoc(doc(db, "users", id));
@@ -57,7 +53,6 @@ const SK = () => {
     }
   };
 
-  // Izohni o'chirish
   const deleteComment = async (id) => {
     try {
       await deleteDoc(doc(db, "comments", id));
@@ -68,13 +63,6 @@ const SK = () => {
     }
   };
 
-  // Foydalanuvchi yoki izohni o'chirish tasdiq modali
-  const handleDeleteClick = (id, type) => {
-    setDeleteTargetId({ id, type });
-    setIsModalOpen(true);
-  };
-
-  // Telefon raqamini nusxalash
   const handleCopyPhone = (phone) => {
     copy(phone);
     toast.success("Telefon raqami nusxalandi!");
@@ -106,30 +94,32 @@ const SK = () => {
       <div className="space-y-8">
         {isUserView ? (
           <div>
-            <h2 className="text-2xl font-semibold">Bog'langalar</h2>
+            <h2 className="text-2xl font-semibold">Bog'langalar ({registeredUsers.length})</h2>
             {loading ? (
-              <p className="text-center">Yuklanmoqda...</p>
+              <div className="w-[100%] h-[30vh] mt-6 flex items-center justify-center">
+                <div id="loader-sk" className="w-[50px] h-[50px]  rounded-full"></div>
+              </div>
             ) : (
               <div className="space-y-4 mt-4">
                 {registeredUsers.map((user) => (
-                  <div key={user.id} className="p-4 bg-white shadow-lg rounded-md flex justify-between items-center">
+                  <div key={user.id} className="p-4 bg-white shadow-lg rounded-md xs:flex block justify-between items-center">
                     <div>
                       <h3 className="text-xl font-semibold">{user.name}</h3>
-                      <p className="text-gray-700">{user.phone}</p>
-                      <p className="text-gray-500 text-sm">
-                        Ro'yxatdan o'tgan: {formatDate(user.registeredAt)}
+                      <p className="text-gray-700 mt-2">{user.phone}</p>
+                      <p className="text-gray-500 mt-2 text-sm">
+                        Vaqt: {formatDate(user.registeredAt)}
                       </p>
                     </div>
                     <div className="flex space-x-4">
                       <button
                         onClick={() => handleCopyPhone(user.phone)}
-                        className="text-blue-500 hover:text-blue-700"
+                        className="text-blue-500 hover:text-blue-700 xs:mt-0 mt-4 bg-slate-300 py-2 px-4 rounded-md"
                       >
                         Nusxalash
                       </button>
                       <button
-                        onClick={() => handleDeleteClick(user.id, "user")}
-                        className="text-red-500 hover:text-red-700"
+                        onClick={() => deleteUser(user.id, "user")}
+                        className="text-red-500 hover:text-red-700 xs:mt-0 mt-4 bg-slate-300 py-2 px-4 rounded-md"
                       >
                         O'chirish
                       </button>
@@ -141,22 +131,24 @@ const SK = () => {
           </div>
         ) : (
           <div>
-            <h2 className="text-2xl font-semibold">Fikrlar</h2>
+            <h2 className="text-2xl font-semibold">Fikrlar ({comments.length})</h2>
             {loading ? (
-              <p className="text-center">Yuklanmoqda...</p>
+              <div className="w-[100%] h-[30vh] mt-6 flex items-center justify-center">
+                <div id="loader-sk" className="w-[50px] h-[50px]  rounded-full"></div>
+              </div>
             ) : (
               <div className="space-y-4 mt-4">
                 {comments.map((comment) => (
                   <div key={comment.id} className="p-4 bg-white shadow-lg rounded-md">
                     <h3 className="text-xl font-semibold">{comment.name}</h3>
-                    <p className="text-gray-700">{comment.feedback}</p>
-                    <p className="text-gray-500 text-sm">
-                      Yozilgan: {formatDate(comment.createdAt)}
+                    <p className="text-gray-700 mt-2">{comment.feedback}</p>
+                    <p className="text-gray-500 mt-2 text-sm">
+                      Yozilgan: 
                     </p>
                     <div className="flex space-x-4 mt-2">
                       <button
-                        onClick={() => handleDeleteClick(comment.id, "comment")}
-                        className="text-red-500 hover:text-red-700"
+                        onClick={() => deleteComment(comment.id, "comment")}
+                        className="text-red-500 hover:text-red-700 py-2 px-6 bg-slate-200 rounded-md mt-2"
                       >
                         O'chirish
                       </button>
