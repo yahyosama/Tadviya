@@ -12,6 +12,8 @@ const Products = () => {
       gr: '70 g',
       price: "100 000 sum",
       image: product1,
+      link: 'https://t.me/mr_akee',
+      label: 'Harid qilish'
     },
     {
       id: 2,
@@ -20,6 +22,8 @@ const Products = () => {
       price: "60 000 sum",
       gr: '40 g',
       image: product2,
+      link: 'https://t.me/mr_akee',
+      label: 'Harid qilish'
     },
     {
       id: 3,
@@ -27,6 +31,8 @@ const Products = () => {
       category: "Tabobat",
       price: "Yangilik...",
       image: product3,
+      link: 'https://t.me/mr_akee',
+      label: 'Kutilmoqda...'
     },
   ];
 
@@ -60,10 +66,10 @@ const Products = () => {
                     {product.price}
                   </span>
                   <Link
-                    to="https://t.me/mr_akee" target='_blank'
+                    to={product.link} target='_blank'
                     className="px-4 py-2 bg-[#453132] text-white text-sm font-medium rounded-lg hover:opacity-75"
                   >
-                    Xarid qilish
+                    {product.label}
                   </Link>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 const HSec3 = () => {
     return (
-      <div className="w-full bg-[#FFF6F1] py-14">
+      <div className="w-full bg-[#FFF6F1] py-14 xs:mt-0 mt-32">
         <div className="container mx-auto px-4 flex flex-wrap items-center justify-evenly text-center gap-8">
           {/* 1-Section */}
           <div>
